@@ -1,0 +1,11 @@
+{
+    "model": "Random Forest Regressor",
+    "dataset": "Synthetic agricultural price dataset",
+    "training_records": 120019,
+    "testing_records": 29981,
+    "cutoff_date": "2025-03-16",
+    "mae": 849.47,
+    "rmse": 1362.27,
+    "r2_score": 0.9173,
+    "price_unit": "INR per quintal"
+}

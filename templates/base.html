@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}AgriSmart AI{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <a href="{{ url_for('dashboard') }}" class="logo">
+            🌾 AgriSmart AI
+        </a>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('predict') }}">Price Prediction</a>
+        </div>
+
+    </nav>
+
+    <!-- Main Page Content -->
+    <main class="container">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 AgriSmart AI | Agricultural Market Price Prediction</p>
+        <p>Built using Python, Flask and Machine Learning.</p>
+        <p>Educational demonstration using synthetic agricultural data.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | AgriSmart AI{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+
+    <span class="hero-badge">
+        AI-POWERED AGRICULTURE
+    </span>
+
+    <h1>
+        Smarter Decisions.<br>
+        Better Selling Opportunities.
+    </h1>
+
+    <p>
+        Predict agricultural prices, compare markets and discover
+        smarter selling opportunities using machine learning.
+    </p>
+
+    <a href="{{ url_for('predict') }}" class="hero-button">
+        Predict Crop Prices →
+    </a>
+
+    <div class="hero-decoration">🌱</div>
+
+</section>
+
+
+<!-- Dashboard Heading -->
+<section class="section-heading">
+
+    <h2>Project Overview</h2>
+
+    <p>
+        Overview of the locally stored agricultural dataset.
+    </p>
+
+</section>
+
+
+<!-- Statistics Cards -->
+<section class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">📊</div>
+
+        <p>Total Records</p>
+
+        <h2>{{ "{:,}".format(stats.records) }}</h2>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">🌾</div>
+
+        <p>Total Crops</p>
+
+        <h2>{{ stats.crops }}</h2>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">📍</div>
+
+        <p>States / UTs</p>
+
+        <h2>{{ stats.states }}</h2>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">🏪</div>
+
+        <p>Total Markets</p>
+
+        <h2>{{ stats.markets }}</h2>
+
+    </div>
+
+</section>
+
+
+<!-- Overview Cards -->
+<section class="overview-grid">
+
+    <div class="card average-card">
+
+        <span class="card-label">
+            AVERAGE AGRICULTURAL PRICE
+        </span>
+
+        <h2>
+            ₹{{ "%.2f"|format(stats.average_price) }}
+        </h2>
+
+        <p>
+            Average modal price across all dataset records.
+        </p>
+
+    </div>
+
+
+    <div class="card information-card">
+
+        <h3>About AgriSmart AI</h3>
+
+        <p>
+            AgriSmart AI uses a Random Forest machine learning
+            model to estimate agricultural market prices.
+            It helps demonstrate how data-driven technology
+            can support agricultural decision-making.
+        </p>
+
+        <a href="{{ url_for('predict') }}" class="text-link">
+            Try Price Prediction →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Top Crops Table -->
+<section class="card">
+
+    <div class="section-heading table-heading">
+
+        <h2>Top Crops Overview</h2>
+
+        <p>
+            Average recorded synthetic prices by crop.
+        </p>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Crop Name</th>
+                    <th>Average Price (₹)</th>
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+                {% for crop in top_crops %}
+
+                <tr>
+
+                    <td>{{ loop.index }}</td>
+
+                    <td>{{ crop[0] }}</td>
+
+                    <td>
+                        ₹{{ "%.2f"|format(crop[1]) }}
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="3">
+                        No crop records available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- Dataset Disclaimer -->
+<section class="disclaimer">
+
+    <strong>⚠️ Important Notice</strong>
+
+    <p>
+        This project uses synthetically generated agricultural
+        data for educational demonstration. Predictions are
+        machine learning estimates, not actual mandi quotations
+        or guaranteed future market prices.
+    </p>
+
+</section>
+
+{% endblock %}

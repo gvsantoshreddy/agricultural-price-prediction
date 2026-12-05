@@ -1,0 +1,307 @@
+
+{% extends "base.html" %}
+
+{% block title %}Price Prediction | AgriSmart AI{% endblock %}
+
+{% block content %}
+
+<!-- Prediction Page Header -->
+<section class="page-header">
+
+    <span class="hero-badge">
+        MACHINE LEARNING
+    </span>
+
+    <h1>Agricultural Price Prediction</h1>
+
+    <p>
+        Select crop and market details to estimate
+        a future agricultural price.
+    </p>
+
+</section>
+
+
+<!-- Prediction Form -->
+<section class="card prediction-card">
+
+    <div class="section-heading">
+
+        <h2>Enter Crop Information</h2>
+
+        <p>
+            Complete the following details to generate a prediction.
+        </p>
+
+    </div>
+
+
+    <form method="POST" action="{{ url_for('predict') }}">
+
+        <div class="form-grid">
+
+
+            <!-- Crop -->
+            <div class="form-group">
+
+                <label for="crop">
+                    Select Crop
+                </label>
+
+                <select name="crop" id="crop" required>
+
+                    <option value="">
+                        Choose a crop
+                    </option>
+
+                    {% for crop in crops %}
+
+                    <option value="{{ crop }}"
+                        {% if request.values.get('crop') == crop %}selected{% endif %}>
+
+                        {{ crop }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- State -->
+            <div class="form-group">
+
+                <label for="state">
+                    Select State / UT
+                </label>
+
+                <select name="state"
+                        id="state"
+                        onchange="this.form.submit()"
+                        required>
+
+                    <option value="">
+                        Choose a state
+                    </option>
+
+                    {% for state in states %}
+
+                    <option value="{{ state }}"
+                        {% if selected_state == state %}selected{% endif %}>
+
+                        {{ state }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <small>
+                    Select a state to load its available markets.
+                </small>
+
+            </div>
+
+
+            <!-- Market -->
+            <div class="form-group">
+
+                <label for="market">
+                    Select Market
+                </label>
+
+                <select name="market" id="market" required>
+
+                    <option value="">
+                        Choose a market
+                    </option>
+
+                    {% for market in markets %}
+
+                    <option value="{{ market }}"
+                        {% if request.values.get('market') == market %}selected{% endif %}>
+
+                        {{ market }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- Season -->
+            <div class="form-group">
+
+                <label for="season">
+                    Select Season
+                </label>
+
+                <select name="season" id="season" required>
+
+                    <option value="">
+                        Choose a season
+                    </option>
+
+                    {% for season in seasons %}
+
+                    <option value="{{ season }}"
+                        {% if request.values.get('season') == season %}selected{% endif %}>
+
+                        {{ season }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- Prediction Period -->
+            <div class="form-group full-width">
+
+                <label for="days">
+                    Prediction Period
+                </label>
+
+                <select name="days" id="days" required>
+
+                    <option value="7"
+                        {% if request.values.get('days', '7') == '7' %}selected{% endif %}>
+                        Next 7 Days
+                    </option>
+
+                    <option value="15"
+                        {% if request.values.get('days') == '15' %}selected{% endif %}>
+                        Next 15 Days
+                    </option>
+
+                    <option value="30"
+                        {% if request.values.get('days') == '30' %}selected{% endif %}>
+                        Next 30 Days
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- Submit Button -->
+        <button type="submit"
+                name="action"
+                value="predict"
+                class="btn predict-button">
+
+            Generate Price Prediction →
+
+        </button>
+
+    </form>
+
+
+    <!-- Error Message -->
+    {% if error %}
+
+    <div class="error-message">
+
+        <strong>Prediction Error</strong>
+
+        <p>{{ error }}</p>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- Prediction Result -->
+    {% if result %}
+
+    <div class="result-card">
+
+        <span class="result-label">
+            PREDICTION GENERATED
+        </span>
+
+        <h2>Estimated Crop Price</h2>
+
+        <div class="predicted-price">
+            ₹{{ "%.2f"|format(result.price) }}
+        </div>
+
+        <p class="price-unit">
+            Estimated price per quintal
+        </p>
+
+
+        <div class="result-details">
+
+
+            <div>
+                <span>Crop</span>
+                <strong>{{ result.crop }}</strong>
+            </div>
+
+
+            <div>
+                <span>State</span>
+                <strong>{{ result.state }}</strong>
+            </div>
+
+
+            <div>
+                <span>Market</span>
+                <strong>{{ result.market }}</strong>
+            </div>
+
+
+            <div>
+                <span>Season</span>
+                <strong>{{ result.season }}</strong>
+            </div>
+
+
+            <div>
+                <span>Prediction Period</span>
+                <strong>{{ result.days }} Days</strong>
+            </div>
+
+
+            <div>
+                <span>Target Date</span>
+                <strong>{{ result.target_date }}</strong>
+            </div>
+
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- Disclaimer -->
+<section class="disclaimer">
+
+    <strong>⚠️ Synthetic Data Disclaimer</strong>
+
+    <p>
+        This prediction is generated using a machine learning
+        model trained on synthetic agricultural data. It is an
+        educational estimate, not an actual market quotation
+        or a guarantee of future prices.
+    </p>
+
+</section>
+
+{% endblock %}
